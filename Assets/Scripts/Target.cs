@@ -1,23 +1,54 @@
-using System.Numerics;
-using System.Threading.Tasks.Dataflow;
 using UnityEngine;
 
 public class Target : MonoBehaviour
 {
     private Rigidbody targetRb;
+    private float minSpeed = 12;
+    private float maxSpeed = 16;
+    private float maxTorque = 10;
+    private float xRange =4;
+    private float ySpawnPos = -2;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
         // Acá se agrega lanzamiento de objetos con fuerza, torción y posición aleatoria
         targetRb = GetComponent<Rigidbody>();
-        targetRb.AddForce(Vector3.up * Random.Range(12, 16), ForceMode.Impulse);
-        targetRb.AddTorque(Random.Range(-10, 10), Random.Range(-10, 10), Random.Range(-10, 10), ForceMode.Impulse);
-        TransformBlock.position = new Vector3(Random.Range(-4, 4), -6);
+        targetRb.AddForce(RandomForce(), ForceMode.Impulse);
+        targetRb.AddTorque(RandomTorque(), RandomTorque(), RandomTorque(), ForceMode.Impulse);
+        transform.position = RandomSpawnPos();
     }
 
     // Update is called once per frame
     void Update()
+        {
+            
+        }
+    // Este método destruye el gameObject que tiene este script
+    // Solo se activa con el clic del mouse
+    private void OnMouseDown()
     {
-        
+        Debug.Log("¡Me hicieron clic!");
+        Destroy(gameObject);
     }
+
+    // Se activa con una colisión fisica entre objetos
+    private void OnTriggerEnter(Collider other) 
+    {
+        Destroy(gameObject);
+    }
+
+    Vector3 RandomForce()
+    {
+        return Vector3.up * Random.Range(minSpeed, maxSpeed); 
+    }
+
+    float RandomTorque()
+    {
+        return Random.Range(-maxTorque, maxTorque);
+    }
+
+    Vector3 RandomSpawnPos()
+    {
+        return new Vector3(Random.Range(-xRange, xRange), ySpawnPos);
+    }    
 }
