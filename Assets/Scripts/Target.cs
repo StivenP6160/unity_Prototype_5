@@ -3,19 +3,25 @@ using UnityEngine;
 public class Target : MonoBehaviour
 {
     private Rigidbody targetRb;
+    private GameManager gameManager;
+    public int pointValue;
+    public ParticleSystem explosionParticle;
     private float minSpeed = 12;
     private float maxSpeed = 16;
     private float maxTorque = 10;
     private float xRange =4;
     private float ySpawnPos = -2;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {   
         // Acá se agrega lanzamiento de objetos con fuerza, torción y posición aleatoria
         targetRb = GetComponent<Rigidbody>();
+        gameManager = GameObject.Find("Game Manager").GetComponent<GameManager>();
         targetRb.AddForce(RandomForce(), ForceMode.Impulse);
         targetRb.AddTorque(RandomTorque(), RandomTorque(), RandomTorque(), ForceMode.Impulse);
         transform.position = RandomSpawnPos();
+        
     }
 
     // Update is called once per frame
@@ -29,6 +35,9 @@ public class Target : MonoBehaviour
     {
         Debug.Log("¡Me hicieron clic!");
         Destroy(gameObject);
+        //Crea una copia de la explosión, en mi posición, con la rotación original del prefab.
+        Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
+        gameManager.UpdateScore(pointValue);
     }
 
     // Se activa con una colisión fisica entre objetos
