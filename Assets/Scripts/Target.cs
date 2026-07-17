@@ -33,12 +33,16 @@ public class Target : MonoBehaviour
     // Solo se activa con el clic del mouse
     private void OnMouseDown()
     {
-        Debug.Log("¡Me hicieron clic!");
-        Destroy(gameObject);
-        //Crea una copia de la explosión, en mi posición, con la rotación original del prefab.
-        Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
-        // De esta manera llamamos un método de otro script, en este caso del script GameManager
-        gameManager.UpdateScore(pointValue);
+        if (gameManager.isGameActive)
+        {
+            Debug.Log("¡Me hicieron clic!");
+            Destroy(gameObject);
+            //Crea una copia de la explosión, en mi posición, con la rotación original del prefab.
+            Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
+            // De esta manera llamamos un método de otro script, en este caso del script GameManager
+            gameManager.UpdateScore(pointValue);
+        }
+
     }
 
     // Se activa con una colisión fisica entre objetos
